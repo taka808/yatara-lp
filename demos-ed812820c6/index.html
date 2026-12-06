@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>YATARA demos</title>
+  <style>
+    /* Same look as the existing YATARA demo page: dark ground, off-white ink, one red accent. */
+    :root { color-scheme: dark; --bg: #111; --ink: #f4f0e8; --muted: rgba(244,240,232,.58); --line: rgba(244,240,232,.18); --red: #db2626; }
+    :root[data-theme=light], :root[data-theme=dark] { color-scheme: dark; }
+    * { box-sizing: border-box; min-width: 0; }
+    html { background: var(--bg); }
+    body {
+      min-height: 100vh; margin: 0; overflow-x: clip;
+      background: radial-gradient(circle at 82% 8%, rgba(219,38,38,.13), transparent 28rem), var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-weight: 400; letter-spacing: .02em;
+    }
+    main { width: min(100% - 40px, 920px); margin: 0 auto; padding: clamp(48px, 11vw, 116px) 0 64px; }
+    h1 { margin: 0 0 clamp(20px, 4vw, 36px); font-size: clamp(28px, 6vw, 64px); font-weight: 500; letter-spacing: .22em; line-height: 1; text-transform: lowercase; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: 0 0 clamp(28px, 6vw, 56px); }
+    .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .dl { appearance: none; display: inline-flex; align-items: flex-end; min-height: 44px; padding: 0 0 4px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: var(--ink); font: inherit; font-size: 13px; letter-spacing: .08em; text-decoration: none; cursor: pointer; }
+    .dl:hover, .dl:focus-visible { border-bottom-color: var(--red); outline: none; }
+    .dl:disabled { color: var(--muted); cursor: progress; }
+    .status { color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+    [hidden] { display: none !important; }
+    .demo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 28px; align-items: center; padding: 22px 0 24px; border-top: 1px solid var(--line); }
+    .demo:last-child { border-bottom: 1px solid var(--line); }
+    .title { font-size: clamp(16px, 2.5vw, 21px); line-height: 1.35; }
+    .tempo { color: var(--red); font-size: 12px; letter-spacing: .14em; white-space: nowrap; }
+    audio { grid-column: 1 / -1; width: 100%; height: 38px; margin-top: 3px; accent-color: var(--red); }
+    @media (max-width: 560px) { main { width: min(100% - 28px, 920px); } .demo { gap: 9px 16px; } audio { height: 42px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>yatara</h1>
+    <div class="bar" id="bar" hidden>
+      <button type="button" class="dl" id="all">Download all (zip, 71 MB)</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="demo">
+      <div class="title">Chamurako</div>
+      <div class="tempo">102 BPM</div>
+      <audio controls preload="metadata" src="../live-2ae9c45406/files/chamurako-102bpm.mp3" aria-label="Chamurako"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Sacrifice</div>
+      <div class="tempo">98 BPM</div>
+      <audio controls preload="metadata" src="../live-2ae9c45406/files/sacrifice-98bpm.mp3" aria-label="Sacrifice"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Mutant Tresillo</div>
+      <div class="tempo">81 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/hen-i-toreshijo-81bpm.mp3" aria-label="Mutant Tresillo"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Maj7</div>
+      <div class="tempo">80 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/maj7-80bpm.mp3" aria-label="Maj7"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Things Changed Too Soon</div>
+      <div class="tempo">90 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/things-changed-too-soon-90bpm.mp3" aria-label="Things Changed Too Soon"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Cliché</div>
+      <div class="tempo">68 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/cliche-68bpm.mp3" aria-label="Cliché"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Boom Bop</div>
+      <div class="tempo">83 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/boom-bop-93bpm.mp3" aria-label="Boom Bop"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Fast 2-3</div>
+      <div class="tempo">118 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/fast-2-3-118bpm.mp3" aria-label="Fast 2-3"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Afro Idea</div>
+      <div class="tempo">105 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/afro-idea-mix.mp3" aria-label="Afro Idea"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Tokyo Ondo</div>
+      <div class="tempo">112 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/tokyo-ondo-112bpm.mp3" aria-label="Tokyo Ondo"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">R3</div>
+      <div class="tempo">94 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/r3-mix.mp3" aria-label="R3"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">18</div>
+      <div class="tempo">98 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/18-mix.mp3" aria-label="18"></audio>
+    </div>
+
+    <div class="demo">
+      <div class="title">Japanese Clave</div>
+      <div class="tempo">136 BPM</div>
+      <audio controls preload="metadata" src="../demo/audio/nihon-no-clave-demo-136bpm.mp3" aria-label="Japanese Clave"></audio>
+    </div>
+  </main>
+  <script>
+    {
+      const MODE = 'web';
+      const JSZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+
+      const players = [...document.querySelectorAll('audio')];
+      players.forEach((player) => {
+        player.addEventListener('play', () => {
+          players.forEach((other) => { if (other !== player) other.pause(); });
+        });
+      });
+
+      const tracks = [...document.querySelectorAll('.demo')].map((row) => {
+        const title = row.querySelector('.title').textContent.trim();
+        const bpm = row.querySelector('.tempo').textContent.trim();
+        return { row, src: row.querySelector('audio').getAttribute('src'), name: `YATARA - ${title} (${bpm}).mp3` };
+      });
+
+      const bar = document.getElementById('bar');
+      const allBtn = document.getElementById('all');
+      const status = document.getElementById('status');
+      const say = (msg) => { status.textContent = msg || ''; };
+
+      const getBlob = async (src) => {
+        const res = await fetch(src);
+        if (!res.ok) throw { code: 'fetch_failed' };
+        return res.blob();
+      };
+
+      const explain = (err) => {
+        const code = err && err.code;
+        if (code === 'declined') return '';
+        if (code === 'rate_limited') return "Another download is still waiting. Try again in a moment.";
+        if (code === 'host_unavailable') return "This app can’t save files. Open the page in a browser to download.";
+        if (code === 'too_large') return "That file is too large to save here.";
+        if (code === 'fetch_failed') return "Couldn’t load the audio. Try again.";
+        return "Downloads aren’t available here.";
+      };
+
+      let zipLib = null;
+      const loadZip = () => zipLib || (zipLib = new Promise((resolve, reject) => {
+        if (window.JSZip) { resolve(window.JSZip); return; }
+        const s = document.createElement('script');
+        s.src = JSZIP_URL;
+        s.onload = () => resolve(window.JSZip);
+        s.onerror = () => { zipLib = null; reject({ code: 'fetch_failed' }); };
+        document.head.appendChild(s);
+      }));
+
+      const buildZip = async () => {
+        const JSZip = await loadZip();
+        const zip = new JSZip();
+        const folder = zip.folder('YATARA demos');
+        let n = 0;
+        for (const t of tracks) {
+          n += 1;
+          say(`Loading ${n} of ${tracks.length}…`);
+          folder.file(t.name, await getBlob(t.src), { binary: true });
+        }
+        say('Zipping…');
+        const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+        say('');
+        return blob;
+      };
+
+      const addControls = (make) => {
+        tracks.forEach((t) => {
+          const links = document.createElement('div');
+          links.className = 'links';
+          links.appendChild(make(t));
+          t.row.appendChild(links);
+        });
+        bar.hidden = false;
+      };
+
+      if (MODE === 'web') {
+        addControls((t) => {
+          const a = document.createElement('a');
+          a.className = 'dl';
+          a.href = t.src;
+          a.download = t.name;
+          a.textContent = 'Download MP3';
+          return a;
+        });
+        allBtn.addEventListener('click', async () => {
+          allBtn.disabled = true;
+          try {
+            const url = URL.createObjectURL(await buildZip());
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'YATARA demos.zip';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+          } catch (e) { say(explain(e)); }
+          finally { allBtn.disabled = false; }
+        });
+      } else if (window.claude && typeof window.claude.use === 'function') {
+        window.claude.use('downloads').then((dl) => {
+          if (!dl) return;
+          addControls((t) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'dl';
+            b.textContent = 'Download MP3';
+            b.addEventListener('click', async () => {
+              b.disabled = true;
+              b.textContent = 'Preparing…';
+              say('');
+              try { await dl.save({ filename: t.name, data: await getBlob(t.src) }); }
+              catch (e) { say(explain(e)); }
+              finally { b.disabled = false; b.textContent = 'Download MP3'; }
+            });
+            return b;
+          });
+          allBtn.addEventListener('click', async () => {
+            allBtn.disabled = true;
+            try { await dl.save({ filename: 'YATARA demos.zip', data: await buildZip() }); }
+            catch (e) { say(explain(e)); }
+            finally { allBtn.disabled = false; }
+          });
+        }).catch(() => {});
+      }
+    }
+  </script>
+</body>
+</html>
